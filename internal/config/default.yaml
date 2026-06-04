@@ -1,0 +1,42 @@
+# DS-Craft default configuration
+api:
+  base_url: "https://api.deepseek.com"
+  key: ""                      # Set via DEEPSEEK_API_KEY env or --api-key flag
+  timeout_sec: 120
+
+models:
+  foreman: "deepseek-v4-pro"   # Foreman uses Pro for reasoning
+  worker: "deepseek-v4-flash"  # Workers use Flash for speed/cost
+  thinking: true               # Enable reasoning/thinking mode
+
+context:
+  max_tokens: 1048576          # 1M context window
+  compress_threshold: 0.85     # Trigger compression at 85% of max
+  recent_rounds_keep: 10       # Rounds to keep uncompressed
+  summary_interval: 20         # Rounds per summary block
+
+parallel:
+  max_workers: 8               # Max concurrent Worker goroutines
+  timeout_per_worker_sec: 300
+
+modes:
+  default: "craft"             # craft | plan | ask | yolo | sandbox
+  allow_runtime_switch: true
+
+antilazy:
+  enabled: true
+  max_retries: 3
+  require_compile: true
+
+memory:
+  project_dir: ".ds-craft/memory"
+  user_file: "~/.ds-craft/user.toml"
+
+tui:
+  theme: "auto"                # auto | light | dark
+  show_thinking: true          # Show reasoning tokens
+  show_token_usage: true       # Show token count in status bar
+
+logging:
+  level: "info"                # debug | info | warn | error
+  file: ""                     # Empty = stderr only

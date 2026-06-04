@@ -1,0 +1,21 @@
+# Binaries
+ds-craft.exe
+ds-craft
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project memory (runtime data, not source)
+.ds-craft/
+
+# Go
+*.test
+*.out

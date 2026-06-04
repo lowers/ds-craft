@@ -1,0 +1,7 @@
+project:
+  root: "{{.Root}}"
+  language: "{{.Language}}"
+  framework: "{{.Framework}}"
+
+file_tree: |
+{{.FileTree}}
